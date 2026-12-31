@@ -1,15 +1,20 @@
-# SFOORTI Freight Turnaround — Public Demo
+# SFOORTI Freight Turnaround — Portfolio Dashboard
 
-An independent static portfolio demonstration based on the synthetic example in the project documentation. It includes only 40 explicitly synthetic rows from the documented demo fixture, never railway operational data. The frontend runs locally in the browser: a small regression tree learns from the synthetic count and exam severity. This tree is illustrative and is not the original internship estimator or a validated operational model.
+[Open the live dashboard](https://amanjha7783.github.io/SFOORTI-Freight-Turnaround-Demo/)
 
-## Run locally
+The default page displays **real public Indian Railways statistics**: 15 published annual broad-gauge wagon turnaround observations, including eight consecutive years 2017-18 to 2024-25, plus selected 2023-24/2024-25 national utilisation measures. All values are sourced to the official Year Books and published units. These are annual averages, not individual rake turnaround times.
 
-Open `index.html` in a browser; no server, dependencies, credentials, network, or installation required. Alternatively run `python -m http.server 8000` in this directory.
+The [separate synthetic ML simulation](https://amanjha7783.github.io/SFOORTI-Freight-Turnaround-Demo/synthetic.html) retains the 40 invented demo records and an illustrative local regression tree. No operational CRIS records, original trained artifacts, or confidential history are included; no operational model accuracy is claimed.
 
-## GitHub Pages
+## Data sources
+- [IR-2024-25 official Indian Railways Year Book](https://rb.indianrailways.gov.in/public/cms/pdf/reports/Indian_Railways_Annual_Statistical_Statements%2C_2024-25_%28Bilingual%29/Indian_Railways_Year_Book%2C_2024-25_%28English%29/2026/06/1782386987161INDIAN_RAILWAYS_YEAR_BOOK%2C_2024-25_ENGLISH.pdf#page=54)
+- [IR-2022-23 official Indian Railways Year Book](https://nfr.indianrailways.gov.in/railwayboard/uploads/directorate/stat_econ/2024/Year%20Book%202022-23%20English.pdf#page=50)
+- [IR-2019-20 official Indian Railways Year Book](https://nfr.indianrailways.gov.in/railwayboard/uploads/directorate/stat_econ/Annual-Reports-2019-2020/Year-Book-2019-20-English_Final_Web.pdf#page=51)
+- [IR-2024-25-UTIL official Indian Railways Year Book](https://rb.indianrailways.gov.in/public/cms/pdf/reports/Indian_Railways_Annual_Statistical_Statements%2C_2024-25_%28Bilingual%29/Indian_Railways_Year_Book%2C_2024-25_%28English%29/2026/06/1782386987161INDIAN_RAILWAYS_YEAR_BOOK%2C_2024-25_ENGLISH.pdf#page=7)
 
-In a **fresh repository** containing only these reviewed demo files, select Settings → Pages → Deploy from a branch → main → / (root). Never deploy the original repository or copy its Git history, models, data, reports, or credentials.
+The historical series has gaps; missing years are not interpolated. Latest annual change is computed against the preceding fiscal year. The real-data page downloads the same public data CSV included in this repository.
 
-## Test
+## Run and test
+Open `index.html` locally or use a static server. Run `node test.js` and `node test-real.js`. GitHub Pages deploys the root of `main`.
 
-`node test.js` runs dataset and prediction checks.
+This is an independent portfolio demonstration, not an official CRIS or Indian Railways application.

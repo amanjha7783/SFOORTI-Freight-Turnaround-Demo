@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SFOORTI | Freight Turnaround Demo</title>
+<style>
+:root{color-scheme:light;--navy:#172a40;--blue:#2360a4;--muted:#53677a;--bg:#eef3f8;--border:#d6e0eb;--orange:#c36c1d}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--navy)}header{background:linear-gradient(100deg,#172a40,#164b78);padding:32px max(5vw,20px);color:white}header h1{margin:10px 0;font-size:clamp(26px,4vw,42px)}header p{max-width:720px;color:#d9e7f5;font-size:17px}.badge{display:inline-block;background:#fff4da;color:#754113;padding:6px 12px;border-radius:40px;font-size:13px;font-weight:700;letter-spacing:.02em}main{max-width:1180px;margin:auto;padding:24px 20px 48px}.notice{border:1px solid #dfba8a;background:#fff9ef;padding:12px 16px;border-radius:12px;color:#694619;margin-bottom:20px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 4px 14px #17304708;min-width:0}.kpi small{color:var(--muted);display:block;margin-bottom:7px}.kpi strong{font-size:29px}.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;margin:16px 0}h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:600;margin:15px 0 6px}select,input,button{font:inherit}select,input{width:100%;border:1px solid #b3c7d9;border-radius:8px;padding:10px;background:white;color:var(--navy)}button{cursor:pointer;background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700}button:hover{background:#164b78}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fea94a;outline-offset:2px}#estimate{padding:16px;background:#edf7ff;border-radius:10px;margin-top:15px;min-height:90px}#estimate strong{display:block;font-size:32px}.sub{color:var(--muted);font-size:13px;line-height:1.5}.bar-row{display:grid;grid-template-columns:58px 1fr 68px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.bar-bg{height:17px;background:#e6edf5;border-radius:4px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#2360a4,#569cc6);border-radius:4px}.headerline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.table-wrap{overflow:auto;margin-top:15px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid var(--border)}th{background:#f2f6fa;color:var(--navy)}footer{color:var(--muted);margin-top:22px;text-align:center;font-size:13px}.filters{display:flex;gap:10px;align-items:center}.filters select{width:auto}#error{color:#a12424;font-weight:600}@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.card{padding:16px}.kpi strong{font-size:25px}}
+</style></head>
+<body><header><span class="badge">PORTFOLIO DEMO · SYNTHETIC DATA</span><h1>SFOORTI Freight Turnaround</h1><nav><a href="index.html" style="display:inline-block;padding:9px 13px;border-radius:8px;background:white;color:#174d72;font-weight:700;text-decoration:none">← Back to real Indian Railways statistics</a></nav><p>Explore fictional freight-operation records, compare average turnaround and test an illustrative machine-learning estimate.</p></header>
+<main><div class="notice"><strong>Demonstration only.</strong> The dataset contains 40 invented records across ten fictional stations. This is not a CRIS operational system; no private records or original trained artifacts are included.</div>
+<section class="kpis" aria-label="Dataset summary"><div class="card kpi"><small>Records</small><strong id="records">—</strong></div><div class="card kpi"><small>Fictional stations</small><strong id="stations">—</strong></div><div class="card kpi"><small>Average turnaround</small><strong id="avg">—</strong></div><div class="card kpi"><small>Maximum turnaround</small><strong id="max">—</strong></div></section>
+<div class="grid"><section class="card"><h2>Turnaround estimate</h2><p class="sub">A small regression tree fits only the synthetic data in your browser, using rake count and examination severity. Estimates are illustrative, not validated operational forecasts.</p><form id="predict"><label for="rakes">Rake count</label><input id="rakes" type="number" min="1" max="30" step="1" value="4" required><label for="severity">Examination type</label><select id="severity"><option value="2">C · Severity 2</option><option value="6">I · Severity 6</option></select><p><button type="submit">Estimate turnaround</button></p></form><div id="estimate" aria-live="polite"><strong id="result">—</strong><span class="sub">Estimated minutes · demo model</span></div><p id="error" role="alert"></p></section>
+<section class="card"><h2>Average by station</h2><p class="sub">Observed synthetic durations, in minutes</p><div id="bars"></div></section></div>
+<section class="card"><div class="headerline"><h2>Demo records</h2><div class="filters"><label for="filter" style="margin:0">Station</label><select id="filter"><option value="">All</option></select><button id="download" type="button">Download CSV</button></div></div><p class="sub" id="rowcount"></p><div class="table-wrap"><table><thead><tr><th>Station</th><th>Zone</th><th>Wagon category</th><th>Exam</th><th>Rakes</th><th>Duration (min)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Portfolio demonstration by Aman Kumar Jha · All data and estimates are illustrative · No affiliation or operational validation implied.</footer></main>
+<script src="model.js"></script><script id="data" type="text/plain">
+SOURCE,STATION,ZONE,WAGON_CAT,EXAM_CLEAN,EXAM_SEVERITY,RAKES,ARVL-DSPT_min
+SYNTHETIC,SYN01,SYN-N,SYN-A,C,2,4,92
+SYNTHETIC,SYN01,SYN-N,SYN-B,I,6,8,265
+SYNTHETIC,SYN01,SYN-N,SYN-C,C,2,12,148
+SYNTHETIC,SYN01,SYN-N,SYN-B,I,6,21,372
+SYNTHETIC,SYN02,SYN-N,SYN-B,C,2,5,111
+SYNTHETIC,SYN02,SYN-N,SYN-A,I,6,10,300
+SYNTHETIC,SYN02,SYN-N,SYN-A,C,2,17,184
+SYNTHETIC,SYN02,SYN-N,SYN-C,I,6,28,510
+SYNTHETIC,SYN03,SYN-S,SYN-C,C,2,8,127
+SYNTHETIC,SYN03,SYN-S,SYN-A,I,6,11,310
+SYNTHETIC,SYN03,SYN-S,SYN-B,C,2,23,260
+SYNTHETIC,SYN03,SYN-S,SYN-C,I,6,29,560
+SYNTHETIC,SYN04,SYN-S,SYN-A,C,2,6,115
+SYNTHETIC,SYN04,SYN-S,SYN-C,I,6,9,281
+SYNTHETIC,SYN04,SYN-S,SYN-B,C,2,20,220
+SYNTHETIC,SYN04,SYN-S,SYN-A,I,6,26,459
+SYNTHETIC,SYN05,SYN-E,SYN-A,C,2,3,78
+SYNTHETIC,SYN05,SYN-E,SYN-C,I,6,7,225
+SYNTHETIC,SYN05,SYN-E,SYN-B,C,2,11,139
+SYNTHETIC,SYN05,SYN-E,SYN-C,I,6,19,352
+SYNTHETIC,SYN06,SYN-E,SYN-B,C,2,9,131
+SYNTHETIC,SYN06,SYN-E,SYN-A,I,6,14,340
+SYNTHETIC,SYN06,SYN-E,SYN-C,C,2,25,284
+SYNTHETIC,SYN06,SYN-E,SYN-B,I,6,30,582
+SYNTHETIC,SYN07,SYN-W,SYN-C,C,2,7,123
+SYNTHETIC,SYN07,SYN-W,SYN-A,I,6,12,320
+SYNTHETIC,SYN07,SYN-W,SYN-B,C,2,18,196
+SYNTHETIC,SYN07,SYN-W,SYN-A,I,6,24,418
+SYNTHETIC,SYN08,SYN-W,SYN-B,C,2,2,69
+SYNTHETIC,SYN08,SYN-W,SYN-C,I,6,5,201
+SYNTHETIC,SYN08,SYN-W,SYN-A,C,2,9,130
+SYNTHETIC,SYN08,SYN-W,SYN-C,I,6,17,346
+SYNTHETIC,SYN09,SYN-N,SYN-A,C,2,10,142
+SYNTHETIC,SYN09,SYN-N,SYN-B,I,6,15,365
+SYNTHETIC,SYN09,SYN-N,SYN-C,C,2,22,245
+SYNTHETIC,SYN09,SYN-N,SYN-B,I,6,27,488
+SYNTHETIC,SYN10,SYN-S,SYN-C,C,2,4,95
+SYNTHETIC,SYN10,SYN-S,SYN-B,I,6,6,219
+SYNTHETIC,SYN10,SYN-S,SYN-A,C,2,15,171
+SYNTHETIC,SYN10,SYN-S,SYN-C,I,6,23,394
+</script><script>
+'use strict';
+const raw=document.querySelector('#data').textContent.trim();
+const all=DemoModel.parseCSV(raw), model=DemoModel.train(all);
+const get=id=>document.getElementById(id), fmt=v=>Math.round(v).toLocaleString('en-IN');
+const stats=DemoModel.summarize(all);
+get('records').textContent=stats.count;get('stations').textContent=stats.stations;get('avg').textContent=fmt(stats.average)+'m';get('max').textContent=fmt(stats.maximum)+'m';
+const stations=[...new Set(all.map(x=>x.station))].sort(), means=stations.map(s=>[s,DemoModel.summarize(all.filter(x=>x.station===s)).average]), maxMean=Math.max(...means.map(x=>x[1]));
+for(const [station,avg] of means){
+ const row=document.createElement('div');row.className='bar-row';
+ const label=document.createElement('span');label.textContent=station;
+ const bg=document.createElement('div');bg.className='bar-bg';const bar=document.createElement('div');bar.className='bar';bar.style.width=(avg/maxMean*100)+'%';bg.append(bar);
+ const val=document.createElement('span');val.textContent=fmt(avg)+' min';row.append(label,bg,val);get('bars').append(row);
+ const option=document.createElement('option');option.value=station;option.textContent=station;get('filter').append(option);
+}
+function render(){
+ const filtered=all.filter(x=>!get('filter').value||x.station===get('filter').value);
+ const body=get('rows');body.replaceChildren();
+ for(const x of filtered){const tr=document.createElement('tr');for(const val of [x.station,x.zone,x.wagon,x.exam,x.rakes,x.minutes]){const td=document.createElement('td');td.textContent=val;tr.append(td)}body.append(tr)}
+ get('rowcount').textContent=filtered.length+' of '+all.length+' synthetic records';
+}
+function estimate(){try{const minutes=DemoModel.predict(model,{rakes:Number(get('rakes').value),severity:Number(get('severity').value)});get('result').textContent=fmt(minutes)+' min';get('error').textContent=''}catch(e){get('result').textContent='—';get('error').textContent=e.message}}
+get('predict').addEventListener('submit',e=>{e.preventDefault();estimate()});get('filter').addEventListener('change',render);
+get('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([raw+'\n'],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='sfoorti-synthetic-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+render();estimate();
+</script></body></html>
